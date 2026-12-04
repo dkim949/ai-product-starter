@@ -34,10 +34,12 @@ uv run ruff format .
 - `data/` — local data; gitignored except `data/README.md`
 - `notebooks/` — exploration only
 - `tests/` — pytest
-- `.claude/skills/` — skills (see the README there)
-- `.claude/agents/` — subagent definitions
+- `.claude/skills/` — canonical skills (see the README there)
+- `.agents/skills/` — same skills for Codex, via symlink
+- `.claude/agents/` — canonical subagent definitions
+- `.codex/` — Codex project config and agent pointers
 - `.cursor/rules/` — Cursor rule that points back here
-- `.mcp.json.example` — example MCP server, no keys
+- `.mcp.json.example` — example MCP server for other agents, no keys
 - `.env.example` — placeholder model API key names
 
 ## Rules
@@ -50,6 +52,14 @@ uv run ruff format .
 
 ## Skills and subagents
 
-Add a skill at `.claude/skills/<name>/SKILL.md`. The same files are usable by other agents. Do not paste a second copy; point the other tool at this folder. See `.claude/skills/README.md`.
+Add a skill at `.claude/skills/<name>/SKILL.md`. The same files are usable by other agents, including Codex. Do not paste a second copy. See `.claude/skills/README.md` and `.agents/skills/README.md`.
 
 The example subagent is `.claude/agents/reviewer.md`. See `.claude/agents/README.md`.
+
+## Codex
+
+Codex reads this file from the repo root. Project config is `.codex/config.toml` (an example MCP server, disabled, with no keys). Codex loads that file only when you trust the project.
+
+Repo skills are `.agents/skills/`. `example-skill` symlinks to `.claude/skills/example-skill`. Codex follows symlinked skill folders.
+
+Custom agents are `.codex/agents/*.toml`. `reviewer.toml` points at `.claude/agents/reviewer.md` because a symlink would not parse as TOML.

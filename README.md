@@ -43,6 +43,8 @@ evals/          golden set and eval stub
 data/           local data (gitignored except the README)
 notebooks/      exploration only
 AGENTS.md       instructions for coding agents
+.codex/         Codex config and agent pointers
+.agents/skills/ Codex links to the shared skills
 ```
 
 ## Start a new product from this template
