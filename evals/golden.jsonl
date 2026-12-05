@@ -1,0 +1,2 @@
+{"id": "synth-1", "input": "Reply with the single word hello.", "expected": "hello"}
+{"id": "synth-2", "input": "In this synthetic example, what color is the sky?", "expected": "blue"}
